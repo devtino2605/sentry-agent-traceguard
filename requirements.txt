@@ -1,0 +1,2 @@
+sentry-sdk>=2.43.0
+pytest>=8.0.0

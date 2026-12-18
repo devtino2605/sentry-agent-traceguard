@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentry-agent-traceguard"
+version = "0.2.0"
+description = "Autonomous Release & Patch Verification Agent + 72-Run Silent-Failure Benchmark Instrumented with Sentry Agent Tracing (sentry-sdk >=2.43.0 & 3.x)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "devtino2605" }
+]
+dependencies = [
+  "sentry-sdk>=2.43.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

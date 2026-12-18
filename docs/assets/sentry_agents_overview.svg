@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360">
+  <style>
+    .bg { fill: #0F0C18; }
+    .card { fill: #191527; stroke: #2F274A; stroke-width: 1.2; }
+    .title { font: 700 18px 'Segoe UI', system-ui, sans-serif; fill: #F6F4FC; }
+    .sub { font: 500 12px 'Cascadia Code', Consolas, monospace; fill: #9D93BC; }
+    .k-lbl { font: 600 12px 'Segoe UI', system-ui, sans-serif; fill: #B3AAD0; }
+    .k-val { font: 700 24px 'Cascadia Code', Consolas, monospace; fill: #36B37E; }
+    .k-old { font: 500 12px 'Cascadia Code', Consolas, monospace; fill: #F97066; }
+  </style>
+  <rect class="bg" x="0" y="0" width="1000" height="360" rx="12"/>
+  <text class="title" x="28" y="38">Sentry AI Agents Dashboard — 72-Run Release Benchmark (traceguard@0.1.0 vs traceguard@0.2.0)</text>
+  <text class="sub" x="28" y="60">Agent: traceguard-verifier  |  12 PR Scenarios x 3 Trials per Release  |  100% Real sentry-sdk Envelopes</text>
+
+  <rect class="card" x="28" y="84" width="225" height="118" rx="10"/>
+  <text class="k-lbl" x="44" y="112">GATE ACCURACY</text>
+  <text class="k-val" x="44" y="150">100.0% (36/36)</text>
+  <text class="k-old" x="44" y="180">v1 baseline: 44.44% (16/36)</text>
+
+  <rect class="card" x="268" y="84" width="225" height="118" rx="10"/>
+  <text class="k-lbl" x="284" y="112">FALSE APPROVES (UNSAFE)</text>
+  <text class="k-val" x="284" y="150">0 / 36</text>
+  <text class="k-old" x="284" y="180">v1 baseline: 20 unsafe releases!</text>
+
+  <rect class="card" x="508" y="84" width="225" height="118" rx="10"/>
+  <text class="k-lbl" x="524" y="112">TOTAL TOKENS (36 RUNS)</text>
+  <text class="k-val" x="524" y="150">224,493 (-84.1%)</text>
+  <text class="k-old" x="524" y="180">v1 baseline: 1,409,880 tokens</text>
+
+  <rect class="card" x="748" y="84" width="224" height="118" rx="10"/>
+  <text class="k-lbl" x="764" y="112">MEAN RUN LATENCY</text>
+  <text class="k-val" x="764" y="150">4364 ms (-51.8%)</text>
+  <text class="k-old" x="764" y="180">v1 baseline: 9054 ms</text>
+
+  <rect class="card" x="28" y="218" width="465" height="114" rx="10"/>
+  <text class="k-lbl" x="44" y="246">TOOL ERRORS WIDGET (gen_ai.execute_tool + error.type)</text>
+  <text class="k-val" x="44" y="282">21 surfaced / 0 missed</text>
+  <text class="k-old" x="44" y="312">v1 baseline: 0 surfaced / 15 silent HTTP-200 tool faults swallowed</text>
+
+  <rect class="card" x="508" y="218" width="464" height="114" rx="10"/>
+  <text class="k-lbl" x="524" y="246">MODEL COST ATTRIBUTION (NO NEGATIVE-CACHE BUG)</text>
+  <text class="k-val" x="524" y="282">$1.589 / 1K runs (-71.4%)</text>
+  <text class="k-old" x="524" y="312">v1 baseline: $5.546 / 1K runs  |  Cache subset verified</text>
+</svg>

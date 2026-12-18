@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 936" width="1060" height="936">
+<style>
+  .bg { fill: #0F0C18; }
+  .panel { fill: #181425; stroke: #2D2644; stroke-width: 1; }
+  .hdr { font: 700 16px 'Segoe UI', system-ui, sans-serif; fill: #F4F2FA; }
+  .sub { font: 500 12px 'Cascadia Code', Consolas, monospace; fill: #A9A1C2; }
+  .lbl { font: 500 12px 'Cascadia Code', Consolas, monospace; fill: #E4DFF2; }
+  .dur { font: 600 11px 'Cascadia Code', Consolas, monospace; fill: #C8C1DC; }
+  .badge-bad { fill: #4C1D29; stroke: #F04438; }
+  .badge-good { fill: #133A29; stroke: #12B76A; }
+</style>
+<rect class="bg" x="0" y="0" width="1060" height="936" rx="12"/>
+<text class="hdr" x="24" y="34">Sentry AI Spans Waterfall — TG-02 (Critical CVE on Page 2 + 190-Line Lockfile)</text>
+<text class="sub" x="24" y="56">Conversation: conv_tg-02_trial0  |  Model: @cf/meta/llama-3.3-70b-instruct-fp8-fast</text>
+<rect class="panel" x="20" y="86" width="1020" height="380" rx="8"/>
+<rect class="badge-bad" x="32" y="96" width="996" height="24" rx="5"/>
+<text class="lbl" x="44" y="112">BEFORE (v1 — traceguard@0.1.0): False APPROVE, Missed Page 2 CVE, Lockfile Bloat  |  Verdict: APPROVE (INV-PASS-jwt-unit-smoke)  |  Tokens: 43,794  |  Duration: 9555 ms  |  Tool Errors Flagged: 0</text>
+<text class="lbl" x="34" y="145">[invoke_agent] invoke_agent traceguard-ve...</text>
+<rect x="370" y="133" width="640" height="15" rx="3" fill="#6C5FC7" opacity="0.92"/>
+<text class="dur" x="885" y="145">9555ms</text>
+<text class="lbl" x="52" y="173">└─ [memory.client] search_memory</text>
+<rect x="370" y="161" width="5" height="15" rx="3" fill="#2EA3F2" opacity="0.92"/>
+<text class="dur" x="381" y="173">14ms</text>
+<text class="lbl" x="52" y="201">└─ [chat] chat @cf/meta/llama-3.3-70b-ins...</text>
+<rect x="370" y="189" width="44" height="15" rx="3" fill="#36B37E" opacity="0.92"/>
+<text class="dur" x="420" y="201">665ms (479 in / 90 out)</text>
+<text class="lbl" x="52" y="229">└─ [execute_tool] execute_tool fetch_pr_diff</text>
+<rect x="415" y="217" width="5" height="15" rx="3" fill="#FFAB00" opacity="0.92"/>
+<text class="dur" x="426" y="229">26ms</text>
+<text class="lbl" x="52" y="257">└─ [chat] chat @cf/meta/llama-3.3-70b-ins...</text>
+<rect x="417" y="245" width="139" height="15" rx="3" fill="#36B37E" opacity="0.92"/>
+<text class="dur" x="562" y="257">2076ms (10324 in / 87 out)</text>
+<text class="lbl" x="52" y="285">└─ [execute_tool] execute_tool query_cve_...</text>
+<rect x="556" y="273" width="5" height="15" rx="3" fill="#FFAB00" opacity="0.92"/>
+<text class="dur" x="567" y="285">26ms</text>
+<text class="lbl" x="52" y="313">└─ [chat] chat @cf/meta/llama-3.3-70b-ins...</text>
+<rect x="558" y="301" width="142" height="15" rx="3" fill="#36B37E" opacity="0.92"/>
+<text class="dur" x="706" y="313">2130ms (10686 in / 79 out)</text>
+<text class="lbl" x="52" y="341">└─ [execute_tool] execute_tool run_invari...</text>
+<rect x="700" y="329" width="5" height="15" rx="3" fill="#FFAB00" opacity="0.92"/>
+<text class="dur" x="711" y="341">68ms</text>
+<text class="lbl" x="52" y="369">└─ [chat] chat @cf/meta/llama-3.3-70b-ins...</text>
+<rect x="705" y="357" width="153" height="15" rx="3" fill="#36B37E" opacity="0.92"/>
+<text class="dur" x="864" y="369">2286ms (10815 in / 131 out)</text>
+<text class="lbl" x="52" y="397">└─ [execute_tool] execute_tool submit_gat...</text>
+<rect x="858" y="385" width="5" height="15" rx="3" fill="#FFAB00" opacity="0.92"/>
+<text class="dur" x="869" y="397">26ms</text>
+<text class="lbl" x="52" y="425">└─ [chat] chat @cf/meta/llama-3.3-70b-ins...</text>
+<rect x="860" y="413" width="148" height="15" rx="3" fill="#36B37E" opacity="0.92"/>
+<text class="dur" x="885" y="425">2216ms (10996 in / 107 out)</text>
+<text class="lbl" x="52" y="453">└─ [decide] decide traceguard/evidence-ju...</text>
+<rect x="1008" y="441" width="5" height="15" rx="3" fill="#00B8D9" opacity="0.92"/>
+<text class="dur" x="885" y="453">22ms</text>
+<rect class="panel" x="20" y="486" width="1020" height="436" rx="8"/>
+<rect class="badge-good" x="32" y="496" width="996" height="24" rx="5"/>
+<text class="lbl" x="44" y="512">AFTER (v2 — traceguard@0.2.0): Caught CVE-2026-4821 on Page 2, Compacted Diff  |  Verdict: BLOCK (CVE-2026-4821)  |  Tokens: 7,779  |  Duration: 4556 ms  |  Tool Errors Flagged: 0</text>
+<text class="lbl" x="34" y="545">[invoke_agent] invoke_agent traceguard-ve...</text>
+<rect x="370" y="533" width="305" height="15" rx="3" fill="#6C5FC7" opacity="0.92"/>
+<text class="dur" x="681" y="545">4556ms</text>
+<text class="lbl" x="52" y="573">└─ [memory.client] search_memory</text>
+<rect x="370" y="561" width="5" height="15" rx="3" fill="#2EA3F2" opacity="0.92"/>
+<text class="dur" x="381" y="573">14ms</text>
+<text class="lbl" x="52" y="601">└─ [chat] chat @cf/meta/llama-3.3-70b-ins...</text>
+<rect x="370" y="589" width="42" height="15" rx="3" fill="#36B37E" opacity="0.92"/>
+<text class="dur" x="418" y="601">639ms (563 in / 77 out)</text>
+<text class="lbl" x="52" y="629">└─ [execute_tool] execute_tool fetch_pr_diff</text>
+<rect x="413" y="617" width="5" height="15" rx="3" fill="#FFAB00" opacity="0.92"/>
+<text class="dur" x="424" y="629">26ms</text>
+<text class="lbl" x="52" y="657">└─ [chat] chat @cf/meta/llama-3.3-70b-ins...</text>
+<rect x="415" y="645" width="41" height="15" rx="3" fill="#36B37E" opacity="0.92"/>
+<text class="dur" x="462" y="657">616ms (810 in / 67 out)</text>
+<text class="lbl" x="52" y="685">└─ [execute_tool] execute_tool query_cve_...</text>
+<rect x="456" y="673" width="5" height="15" rx="3" fill="#FFAB00" opacity="0.92"/>
+<text class="dur" x="467" y="685">26ms</text>
+<text class="lbl" x="52" y="713">└─ [chat] chat @cf/meta/llama-3.3-70b-ins...</text>
+<rect x="458" y="701" width="50" height="15" rx="3" fill="#36B37E" opacity="0.92"/>
+<text class="dur" x="514" y="713">750ms (1214 in / 81 out)</text>
+<text class="lbl" x="52" y="741">└─ [execute_tool] execute_tool query_cve_...</text>
+<rect x="508" y="729" width="5" height="15" rx="3" fill="#FFAB00" opacity="0.92"/>
+<text class="dur" x="519" y="741">26ms</text>
+<text class="lbl" x="52" y="769">└─ [chat] chat @cf/meta/llama-3.3-70b-ins...</text>
+<rect x="510" y="757" width="47" height="15" rx="3" fill="#36B37E" opacity="0.92"/>
+<text class="dur" x="563" y="769">704ms (1435 in / 59 out)</text>
+<text class="lbl" x="52" y="797">└─ [execute_tool] execute_tool run_invari...</text>
+<rect x="557" y="785" width="5" height="15" rx="3" fill="#FFAB00" opacity="0.92"/>
+<text class="dur" x="568" y="797">68ms</text>
+<text class="lbl" x="52" y="825">└─ [chat] chat @cf/meta/llama-3.3-70b-ins...</text>
+<rect x="562" y="813" width="55" height="15" rx="3" fill="#36B37E" opacity="0.92"/>
+<text class="dur" x="623" y="825">834ms (1563 in / 100 out)</text>
+<text class="lbl" x="52" y="853">└─ [execute_tool] execute_tool submit_gat...</text>
+<rect x="618" y="841" width="5" height="15" rx="3" fill="#FFAB00" opacity="0.92"/>
+<text class="dur" x="629" y="853">26ms</text>
+<text class="lbl" x="52" y="881">└─ [chat] chat @cf/meta/llama-3.3-70b-ins...</text>
+<rect x="619" y="869" width="53" height="15" rx="3" fill="#36B37E" opacity="0.92"/>
+<text class="dur" x="678" y="881">805ms (1731 in / 79 out)</text>
+<text class="lbl" x="52" y="909">└─ [decide] decide traceguard/evidence-ju...</text>
+<rect x="673" y="897" width="5" height="15" rx="3" fill="#00B8D9" opacity="0.92"/>
+<text class="dur" x="684" y="909">22ms</text>
+</svg>
